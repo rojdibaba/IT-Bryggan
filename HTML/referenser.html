@@ -49,64 +49,105 @@
   <main id="main-content" class="page-content">
     <h1 class="page-content__title">Våra samarbeten</h1>
     <p class = "page-content__intro">Vi på IT-Bryggan värdesätter våra samarbeten och strävar alltid efter att leverera högkvalitativa lösningar. Här är några av de referenser vi har fått från tidigare uppdragsgivare.</p>
-    <section class = "references-list" aria-label="Kundreferenser och omdömen">
+   
+    <section class="reference-carousel" aria-roledescription="carousel" aria-label="Kundreferenser">
+  <div class="reference-carousel__tabs" role="group" aria-label="Välj kundcase">
+    <button type="button" class="reference-carousel__tab reference-carousel__tab--active"
+            data-js-action="carousel-tab"
+            data-js-target="case-skatteverket"
+            aria-pressed="true">
+      Skatteverket
+    </button>
+    <button type="button" class="reference-carousel__tab"
+            data-js-action="carousel-tab"
+            data-js-target="case-trafikverket"
+            aria-pressed="false">
+      Trafikverket
+    </button>
+    <button type="button" class="reference-carousel__tab"
+            data-js-action="carousel-tab"
+            data-js-target="case-forsakringskassan"
+            aria-pressed="false">
+      Försäkringskassan
+    </button>
+    <button type="button" class="reference-carousel__tab"
+            data-js-action="carousel-tab"
+            data-js-target="case-region-stockholm"
+            aria-pressed="false">
+      Region Stockholm
+    </button>
+  </div>
 
-
-      <article class = "reference-card">
-        <h2 class = "reference-card__client">Trafikverket</h2>
-        <p class = "reference-card__project"><strong>Projekt: </strong>Säkerhetsgranskning av järnvägssystem</p>
-        <blockquote class = "reference-card__quote"> "IT-Bryggan levererade en grundlig och professionell säkerhetsgranskning av vårt järnvägssystem. Deras insikter och rekommendationer har varit ovärderliga för att förbättra vår säkerhet."</blockquote>
-        <cite class = "reference-card__source">- IT-Säkerhetschef, Trafikverket</cite>
-        <button type="button" class="reference-card__btn"
-                data-js-action= "expand-case"
-                data-client= "Trafikverket"
-                data-js-target= "reference-card__trafikverket"
-                aria-expanded= "false"
-                aria-controls= "case-details-Trafikverket">
-          Läs hela kundomdömet
-        </button>
-        <div id="case-details-Trafikverket" class="reference-card__details" hidden>
-        <p>Det har varit en stor fördel att samarbeta med IT-Bryggan. De har visat sig vara en pålitlig partner som levererar högkvalitativa lösningar.</p>
-        </div>
-      </article>
-
-      <article class = "reference-card">
-        <h2 class = "reference-card__client">Skatteverket</h2>
-        <p class = "reference-card__project"><strong>Projekt: </strong>Skalbar backend för skattehantering i C# och Python</p>
-        <blockquote class = "reference-card__quote"> "IT-Bryggan har varit en pålitlig partner i utvecklingen av vårt skattehanteringssystem. Deras expertis inom backend-utveckling och prestandaoptimering har varit avgörande för att uppnå våra mål."</blockquote>
-        <cite class = "reference-card__source">- IT-Projektledare, Skatteverket</cite>
-        <button type="button" class="reference-card__btn"
-                data-js-action="expand-case"
-                data-js-target="reference-card__skatteverket"
-                aria-expanded="false"
-                aria-controls="case-details-Skatteverket">
-          Läs hela kundomdömet
-        </button>
-        <div id="case-details-Skatteverket" class="reference-card__details" hidden>
+  <div class="reference-carousel__track" data-js-target="reference-track">
+    <article id="case-skatteverket" class="reference-card">
+      <h2 class="reference-card__client">Skatteverket</h2>
+      <p class="reference-card__project"><strong>Projekt: </strong>Skalbar backend för skattehantering i C# och Python</p>
+      <blockquote class="reference-card__quote">"IT-Bryggan har varit en pålitlig partner i utvecklingen av vårt skattehanteringssystem. Deras expertis inom backend-utveckling och prestandaoptimering har varit avgörande för att uppnå våra mål."</blockquote>
+      <cite class="reference-card__source">- IT-Projektledare, Skatteverket</cite>
+      <button type="button" class="reference-card__btn"
+              data-js-action="expand-case"
+              data-js-target="reference-card__skatteverket"
+              aria-expanded="false"
+              aria-controls="case-details-Skatteverket">
+        Läs hela kundomdömet
+      </button>
+      <div id="case-details-Skatteverket" class="reference-card__details" hidden>
         <p>Tack vare IT-Bryggan har vi lyckats utveckla ett skalbart och effektivt skattehanteringssystem. Det har gett oss en stark position i att hantera våra skatteuppgifter på ett effektivt och säkert sätt.</p>
-        </div>    
-      </article>
+      </div>
+    </article>
 
-      <article class = "reference-card">
-        <h2 class = "reference-card__client">Försäkringskassan</h2>
-        <p class = "reference-card__project"><strong>Projekt: </strong>Utveckling av säkerhetslösningar för försäkringsadministration</p>
-        <blockquote class = "reference-card__quote"> "IT-Bryggan har visat enastående kompetens och engagemang i utvecklingen av våra säkerhetslösningar. Deras arbete har bidragit till att stärka vår förmåga att skydda våra medborgare."</blockquote>
-        <cite class = "reference-card__source">- IT-Säkerhetschef, Försäkringskassan</cite>
-        <button type="button" class="reference-card__btn"
-                data-js-action="expand-case"
-                data-js-target="reference-card__forsakringskassan"
-                aria-expanded="false"
-                aria-controls="case-details-Försäkringskassan">
-          Läs hela kundomdömet
-        </button>
-        <div id="case-details-Försäkringskassan" class="reference-card__details" hidden>
+    <article id="case-trafikverket" class="reference-card">
+      <h2 class="reference-card__client">Trafikverket</h2>
+      <p class="reference-card__project"><strong>Projekt: </strong>Säkerhetsgranskning av järnvägssystem</p>
+      <blockquote class="reference-card__quote">"IT-Bryggan levererade en grundlig och professionell säkerhetsgranskning av vårt järnvägssystem. Deras insikter och rekommendationer har varit ovärderliga för att förbättra vår säkerhet."</blockquote>
+      <cite class="reference-card__source">- IT-Säkerhetschef, Trafikverket</cite>
+      <button type="button" class="reference-card__btn"
+              data-js-action="expand-case"
+              data-js-target="reference-card__trafikverket"
+              aria-expanded="false"
+              aria-controls="case-details-Trafikverket">
+        Läs hela kundomdömet
+      </button>
+      <div id="case-details-Trafikverket" class="reference-card__details" hidden>
+        <p>Det har varit en stor fördel att samarbeta med IT-Bryggan. De har visat sig vara en pålitlig partner som levererar högkvalitativa lösningar.</p>
+      </div>
+    </article>
+
+    <article id="case-forsakringskassan" class="reference-card">
+      <h2 class="reference-card__client">Försäkringskassan</h2>
+      <p class="reference-card__project"><strong>Projekt: </strong>Utveckling av säkerhetslösningar för försäkringsadministration</p>
+      <blockquote class="reference-card__quote">"IT-Bryggan har visat enastående kompetens och engagemang i utvecklingen av våra säkerhetslösningar. Deras arbete har bidragit till att stärka vår förmåga att skydda våra medborgare."</blockquote>
+      <cite class="reference-card__source">- IT-Säkerhetschef, Försäkringskassan</cite>
+      <button type="button" class="reference-card__btn"
+              data-js-action="expand-case"
+              data-js-target="reference-card__forsakringskassan"
+              aria-expanded="false"
+              aria-controls="case-details-Försäkringskassan">
+        Läs hela kundomdömet
+      </button>
+      <div id="case-details-Försäkringskassan" class="reference-card__details" hidden>
         <p>Vi är mycket nöjda med IT-Bryggans arbete och deras förmåga att leverera högkvalitativa säkerhetslösningar. Deras insatser har varit avgörande för att förbättra vår säkerhet och skydda våra medborgare.</p>
-        </div> 
-      </article>
+      </div>
+    </article>
 
-    </section>
-
-    
+    <article id="case-region-stockholm" class="reference-card">
+      <h2 class="reference-card__client">Region Stockholm</h2>
+      <p class="reference-card__project"><strong>Projekt: </strong>Kvalitetssäkring och tillgänglighetsanpassning av vårdsystem</p>
+      <blockquote class="reference-card__quote">"IT-Bryggan hjälpte oss att bygga en robust testsvit och säkerställa att våra digitala vårdtjänster uppfyller både säkerhets- och WCAG-krav."</blockquote>
+      <cite class="reference-card__source">- IT-Chef, Region Stockholm</cite>
+      <button type="button" class="reference-card__btn"
+              data-js-action="expand-case"
+              data-js-target="reference-card__region-stockholm"
+              aria-expanded="false"
+              aria-controls="case-details-RegionStockholm">
+        Läs hela kundomdömet
+      </button>
+      <div id="case-details-RegionStockholm" class="reference-card__details" hidden>
+        <p>Med hjälp av IT-Bryggans metodiska arbetssätt kunde vi fånga upp kritiska brister tidigt i utvecklingskedjan. Deras kombination av teknisk spets och tydlig kommunikation gjorde projektet mycket smidigt.</p>
+      </div>
+    </article>
+  </div>
+</section>
   </main>
 
   <footer class="site-footer">

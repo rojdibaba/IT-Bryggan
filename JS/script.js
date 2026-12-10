@@ -40,7 +40,57 @@ document.addEventListener('DOMContentLoaded', () => {
                 trigger.textContent = isExpanded ? 'Läs hela kundomdömet' : 'Dölj kundomdömet';
             }
         }
+
+        if (action === 'carousel-tab') {
+            const targetId = trigger.dataset.jsTarget;
+            const targetCard = document.getElementById(targetId);
+            const track = document.querySelector('[data-js-target="reference-track"]');
+            if (!targetCard || !track) return;
+
+            // Glid enbart i sidled till valt kort (ingen vertikal scroll)
+            track.scrollTo({
+                left: targetCard.offsetLeft,
+                behavior: 'smooth'
+            });
+
+            // Uppdatera aktiv flik i menyn
+            const allTabs = document.querySelectorAll('[data-js-action="carousel-tab"]');
+            allTabs.forEach((tab) => {
+                const isActive = tab === trigger;
+                tab.classList.toggle('reference-carousel__tab--active', isActive);
+                tab.setAttribute('aria-pressed', String(isActive));
+            });
+        }
     });
+
+    // Uppdatera aktiv flik automatiskt när användaren sveper manuellt
+const referenceTrack = document.querySelector('[data-js-target="reference-track"]');
+if (referenceTrack) {
+  const cards = referenceTrack.querySelectorAll('.reference-card');
+  const tabs = document.querySelectorAll('[data-js-action="carousel-tab"]');
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        const activeId = entry.target.id;
+        tabs.forEach((tab) => {
+          const isActive = tab.dataset.jsTarget === activeId;
+          tab.classList.toggle('reference-carousel__tab--active', isActive);
+          tab.setAttribute('aria-pressed', String(isActive));
+        });
+      });
+    },
+    {
+      root: referenceTrack,
+      threshold: 0.6
+    }
+  );
+
+  cards.forEach((card) => observer.observe(card));
+}
+
 
     // Stänger modalen om användaren klickar utanför rutan
     const modals = document.querySelectorAll('.project-modal');

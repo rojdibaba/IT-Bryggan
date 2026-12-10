@@ -1,3 +1,6 @@
+/* ==========================================================================
+   1. GLOBALA VARIABLER & GRUNDINSTÄLLNINGAR (Alla sidor)
+   ========================================================================== */
 :root {
   --bg-page: #f8fafc;
   --bg-surface: #ffffff;
@@ -62,6 +65,9 @@ body {
   font-weight: 600;
 }
 
+/* ==========================================================================
+   2. HEADER & HUVUDMENY (Alla sidor)
+   ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
@@ -151,6 +157,9 @@ body {
   color: #ffffff;
 }
 
+/* ==========================================================================
+   3. GEMENSAM SIDLAYOUT (Alla sidor)
+   ========================================================================== */
 .page-content {
   flex: 1;
   width: 100%;
@@ -175,6 +184,9 @@ body {
   max-width: 720px;
 }
 
+/* ==========================================================================
+   4. FLIK: OM OSS / STARTSIDA (index.html)
+   ========================================================================== */
 .hero {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
@@ -436,6 +448,9 @@ body {
   color: var(--text-on-dark-muted);
 }
 
+/* ==========================================================================
+   5. FLIK: KOMPETENSER (kompetenser.html)
+   ========================================================================== */
 .team-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -498,6 +513,9 @@ body {
   color: var(--text-muted);
 }
 
+/* ==========================================================================
+   6. FLIK: PROJEKT & MODALER (projekt.html)
+   ========================================================================== */
 .project-list {
   display: flex;
   flex-direction: column;
@@ -620,6 +638,9 @@ body {
   background-color: #1e293b;
 }
 
+/* ==========================================================================
+   7. FLIK: REFERENSER & KARUSELL (referenser.html)
+   ========================================================================== */
 .references-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -702,6 +723,86 @@ body {
   color: var(--text-muted);
 }
 
+.reference-carousel {
+  margin-top: 2rem;
+}
+
+/* Flikmeny som alltid ligger på en rad och kan glida i sidled på mobil */
+.reference-carousel__tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 0.25rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 2rem;
+  padding: 0.35rem;
+  background-color: #eceff1;
+  border-radius: 999px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.reference-carousel__tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.reference-carousel__tab {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 0.6rem 1.25rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #374151;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reference-carousel__tab:hover {
+  color: #111827;
+}
+
+.reference-carousel__tab--active {
+  background-color: #ffffff;
+  color: #111827;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Horisontellt spår där bara 1 kort syns åt gången */
+.reference-carousel__track {
+  position: relative;
+  display: flex;
+  gap: 0;
+  padding: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  border-radius: 1rem;
+}
+
+.reference-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Varje kort tar upp 100% av bredden så andra alternativ inte syns */
+.reference-carousel__track .reference-card {
+  flex: 0 0 100%;
+  min-width: 100%;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  padding: 2.5rem;
+  background-color: #f4f6f8;
+}
+
+/* ==========================================================================
+   8. FLIK: UTBILDNING OCH ERFARENHET (utbildning.html)
+   ========================================================================== */
 .education-section {
   display: flex;
   flex-direction: column;
@@ -744,6 +845,9 @@ body {
   color: var(--text-main);
 }
 
+/* ==========================================================================
+   9. FLIK: KONTAKT & FORMULÄR (kontakt.html / tack.php)
+   ========================================================================== */
 .contact-section {
   max-width: 740px;
   margin: 0 auto;
@@ -867,6 +971,9 @@ body {
   transform: translateY(-1px);
 }
 
+/* ==========================================================================
+   10. FOOTER (Alla sidor)
+   ========================================================================== */
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -916,6 +1023,9 @@ body {
   text-decoration: underline;
 }
 
+/* ==========================================================================
+   11. RESPONSIVITET / MOBILANPASSNING (max-width: 860px)
+   ========================================================================== */
 @media (max-width: 860px) {
   .site-header__menu-btn {
     display: inline-block;
