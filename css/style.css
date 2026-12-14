@@ -1048,3 +1048,10 @@ body {
     padding: 2rem;
   }
 }
+
+a:focus-visible,
+button:focus-visible,
+.contact-form__input:focus-visible {
+  outline: 4px solid var(--accent-cyan);
+  outline-offset: 4px;
+} 
