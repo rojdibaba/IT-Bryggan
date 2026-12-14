@@ -971,6 +971,41 @@ body {
   transform: translateY(-1px);
 }
 
+.contact-form__submit--link {
+  display: inline-block;
+  margin-top: 1rem;
+  text-decoration: none;
+}
+
+.alert {
+  padding: 2rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.alert__title {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.alert__text {
+  margin: 0 0 0.75rem 0;
+  color: var(--text-muted);
+}
+
+.alert--success {
+  border-left-color: #16a34a;
+}
+
+.alert--error {
+  border-left-color: #dc2626;
+}
+
 /* ==========================================================================
    FOOTER (Alla sidor)
    ========================================================================== */

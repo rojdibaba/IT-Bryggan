@@ -47,15 +47,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <section class="contact-section">
       <?php if ($skickat): ?>
         <div class="alert alert--success">
-          <h2>Tack för ditt meddelande, <?php echo $namn; ?>!</h2>
-          <p>Vi har mottagit ditt ärende gällande <strong><?php echo $amne; ?></strong> och återkommer via <strong><?php echo $kontaktmetod; ?></strong> så snart som möjligt.</p>
-          <p><a href="index.html" class="contact-form__submit" style="display:inline-block; text-decoration:none; margin-top:1rem;">Tillbaka till startsidan</a></p>
+          <h2 class="alert__title">Tack för ditt meddelande, <?php echo $namn; ?>!</h2>
+          <p class="alert__text">Vi har mottagit ditt ärende gällande <strong><?php echo $amne; ?></strong> och återkommer via <strong><?php echo $kontaktmetod; ?></strong> så snart som möjligt.</p>
+          <p class="alert__text"><a href="index.html" class="contact-form__submit contact-form__submit--link">Tillbaka till startsidan</a></p>
         </div>
       <?php else: ?>
         <div class="alert alert--error">
-          <h2>Hoppsan! Något gick fel.</h2>
-          <p><?php echo !empty($felmeddelande) ? $felmeddelande : "Du har kommit hit av misstag. Vänligen fyll i kontaktformuläret."; ?></p>
-          <p><a href="kontakt.html" class="contact-form__submit" style="display:inline-block; text-decoration:none; margin-top:1rem;">Tillbaka till kontaktformuläret</a></p>
+          <h2 class="alert__title">Hoppsan! Något gick fel.</h2>
+          <p class="alert__text"><?php echo !empty($felmeddelande) ? $felmeddelande : "Du har kommit hit av misstag. Vänligen fyll i kontaktformuläret."; ?></p>
+          <p class="alert__text"><a href="kontakt.html" class="contact-form__submit contact-form__submit--link">Tillbaka till kontaktformuläret</a></p>
         </div>
       <?php endif; ?>
     </section>
