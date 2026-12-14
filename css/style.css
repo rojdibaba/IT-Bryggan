@@ -1031,6 +1031,21 @@ body {
     display: inline-block;
   }
 
+  .main-nav {
+    display: none;
+    width: 100%;
+  }
+
+  .main-nav--open {
+    display: block;
+  }
+
+  .main-nav__list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
   .hero {
     grid-template-columns: 1fr;
     padding: 2rem;
@@ -1054,4 +1069,19 @@ button:focus-visible,
 .contact-form__input:focus-visible {
   outline: 4px solid var(--accent-cyan);
   outline-offset: 4px;
-} 
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .button:hover,
+  .feature-card:hover,
+  .team-member:hover,
+  .reference-card:hover,
+  .project-card:hover {
+    transform: none;
+  }
+}

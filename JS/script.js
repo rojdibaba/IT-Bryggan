@@ -10,6 +10,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const action = trigger.getAttribute('data-js-action');
         const targetId = trigger.getAttribute('data-js-target');
 
+        // Logik för att öppna/stänga mobilmenyn
+        if (action === 'toggle') {
+            const nav = document.querySelector('.main-nav[data-js-target="' + targetId + '"]');
+            const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+            if (nav) {
+                nav.classList.toggle('main-nav--open', !isOpen);
+                trigger.setAttribute('aria-expanded', String(!isOpen));
+                trigger.dataset.menuState = isOpen ? 'closed' : 'open';
+            }
+        }
+
         // Logik för att ÖPPNA modalen
         if (action === 'open-modal') {
             const modal = document.getElementById(targetId);
