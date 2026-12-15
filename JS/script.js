@@ -171,3 +171,41 @@ if (referenceTrack) {
         });
     }
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const toggleBtn = document.querySelector('[data-js-action="toggle-theme"]');
+  const root = document.documentElement;
+
+  const savedTheme = localStorage.getItem("theme");
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+  const setTheme = (theme) => {
+    if (theme === "dark") {
+      root.setAttribute("data-theme", "dark");
+      if (toggleBtn) {
+        toggleBtn.textContent = "Ljust läge";
+        toggleBtn.setAttribute("aria-pressed", "true");
+      }
+    } else {
+      root.removeAttribute("data-theme");
+      if (toggleBtn) {
+        toggleBtn.textContent = "Mörkt läge";
+        toggleBtn.setAttribute("aria-pressed", "false");
+      }
+    }
+    localStorage.setItem("theme", theme);
+  };
+
+  if (savedTheme) {
+    setTheme(savedTheme);
+  } else if (prefersDark) {
+    setTheme("dark");
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      setTheme(isDark ? "light" : "dark");
+    });
+  }
+});
