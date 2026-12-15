@@ -12,39 +12,69 @@
   <a class="skip-link" href="#main-content">Hoppa till huvudinnehåll</a>
 
   <header class="site-header">
-    <a class="site-header__brand" href="index.html">IT-Bryggan</a>
+      <div class="site-header__inner">
+        <a class="site-header__brand" href="index.html">IT-Bryggan</a>
 
-    <button type="button" class="site-header__menu-btn"
-            data-js-action="toggle"
-            data-menu-state="closed"
-            data-js-target="main-navigation"
-            aria-expanded="false">
-      Meny
-    </button>
+        <button
+          type="button"
+          class="site-header__menu-btn"
+          data-js-action="toggle"
+          data-menu-state="closed"
+          data-js-target="main-navigation"
+          aria-expanded="false"
+        >
+          Meny
+        </button>
 
-    <nav class="main-nav" aria-label="Huvudmeny" data-js-target="main-navigation">
-     <ul class="main-nav__list">
-        <li class="main-nav__item">
-          <a class="main-nav__link" href="index.html">Om oss</a>
-        </li>
-        <li class="main-nav__item">
-          <a class="main-nav__link" href="kompetenser.html">Kompetenser</a>
-        </li>
-        <li class="main-nav__item">
-          <a class="main-nav__link" href="projekt.html">Projekt</a>
-        </li>
-        <li class="main-nav__item">
-          <a class="main-nav__link main-nav__link--active" href="utbildning.html" aria-current="page">Utbildning och erfarenhet</a>
-        </li>
-        <li class="main-nav__item">
-          <a class="main-nav__link" href="referenser.html">Referenser</a>
-        </li>
-        <li class="main-nav__item">
-          <a class="main-nav__link" href="kontakt.html">Kontakt</a>
-        </li>
-      </ul>
-    </nav>
-  </header>
+        <nav
+          class="main-nav"
+          aria-label="Huvudmeny"
+          data-js-target="main-navigation"
+          
+        >
+          <ul class="main-nav__list">
+            <li class="main-nav__item">
+              <a
+                class="main-nav__link"
+                href="index.html"
+                
+                >Om oss</a
+              >
+            </li>
+            <li class="main-nav__item">
+              <a class="main-nav__link" href="kompetenser.html">Kompetenser</a>
+            </li>
+            <li class="main-nav__item">
+              <a class="main-nav__link" href="projekt.html">Projekt</a>
+            </li>
+            <li class="main-nav__item">
+              <a class="main-nav__link main-nav__link--active" href="utbildning.html " aria-current="page"
+                >Utbildning och erfarenhet</a
+              >
+            </li>
+            <li class="main-nav__item">
+              <a class="main-nav__link" href="referenser.html">Referenser</a>
+            </li>
+            <li class="main-nav__item">
+              <a class="main-nav__link main-nav__link--cta" href="kontakt.html"
+                >Hitta konsult</a
+              >
+            </li>
+            <li class="main-nav__item">
+              <button
+                type="button"
+                class="theme-toggle"
+                data-js-action="toggle-theme"
+                aria-label="Växla mellan ljust och mörkt tema"
+                aria-pressed="false"
+              >
+                Mörkt läge
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
 
   <main id="main-content" class="page-content">
     <h1 class="page-content__title">Utbildning & Bakgrund</h1>
